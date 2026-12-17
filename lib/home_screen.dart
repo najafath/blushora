@@ -85,7 +85,7 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: const Text('BLUSHORA'),
         centerTitle: true,
-        backgroundColor: const Color(0xFFFFFAF8),
+        backgroundColor: const Color.fromARGB(255, 255, 255, 255),
       ),
 
       body: selectedIndex == 0
@@ -104,7 +104,10 @@ class _HomeScreenState extends State<HomeScreen> {
 
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: selectedIndex,
-        selectedItemColor: const Color(0xFFB76E79),
+  type: BottomNavigationBarType.fixed,
+  backgroundColor: const Color(0xFFF0D3E5),
+  selectedItemColor: const Color(0xFFB76E79),
+  unselectedItemColor: Colors.grey,
         onTap: (index) {
           setState(() {
             selectedIndex = index;
