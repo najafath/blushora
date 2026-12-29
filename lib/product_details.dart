@@ -1,7 +1,7 @@
 
 import 'package:flutter/material.dart';
 
-// PRODUCT DETAILS SCREEN
+// Product details screen
 
 class ProductDetails extends StatelessWidget {
   final Map<String, String> product;

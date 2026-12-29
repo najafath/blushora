@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'home_screen.dart';
+import 'signup_screen.dart';
 
 void main() {
   runApp(const BlushoraApp());
@@ -13,7 +13,7 @@ class BlushoraApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Blushora',
-      home: const HomeScreen(),
+      home: const SignupScreen(),
     );
   }
 }
