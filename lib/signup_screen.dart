@@ -1,5 +1,3 @@
-
-
 import 'package:flutter/material.dart';
 import 'home_screen.dart';
 
@@ -14,12 +12,18 @@ class _SignupScreenState extends State<SignupScreen> {
 
   final TextEditingController nameController =
       TextEditingController();
+final TextEditingController emailController =
+    TextEditingController();
 
-  @override
-  void dispose() {
-    nameController.dispose();
-    super.dispose();
-  }
+final TextEditingController phoneController =
+    TextEditingController();
+ @override
+void dispose() {
+  nameController.dispose();
+  emailController.dispose();
+  phoneController.dispose();
+  super.dispose();
+}
 
   @override
   Widget build(BuildContext context) {
@@ -58,39 +62,72 @@ class _SignupScreenState extends State<SignupScreen> {
               ),
 
               const SizedBox(height: 30),
+const Text('Full Name'),
 
-              const Text('Full Name'),
+const SizedBox(height: 10),
 
-              const SizedBox(height: 10),
+TextFormField(
+  controller: nameController,
+  decoration: const InputDecoration(
+    hintText: 'Enter your full name',
+    prefixIcon: Icon(Icons.person_outline),
+    filled: true,
+    fillColor: Colors.white,
+    border: OutlineInputBorder(),
+  ),
+),
 
-              TextFormField(
-                controller: nameController,
-                decoration: const InputDecoration(
-                  hintText: 'Enter your full name',
-                  prefixIcon: Icon(Icons.person_outline),
-                  filled: true,
-                  fillColor: Colors.white,
-                  border: OutlineInputBorder(),
-                ),
-              ),
+const SizedBox(height: 20),
 
-              const SizedBox(height: 25),
+const Text('Email Address'),
 
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: () {
-                    Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) =>
-                            const HomeScreen(),
-                      ),
-                    );
-                  },
-                  child: const Text('Sign Up'),
-                ),
-              ),
+const SizedBox(height: 10),
+
+TextFormField(
+  controller: emailController,
+  keyboardType: TextInputType.emailAddress,
+  decoration: const InputDecoration(
+    hintText: 'Enter your email address',
+    prefixIcon: Icon(Icons.email_outlined),
+    filled: true,
+    fillColor: Colors.white,
+    border: OutlineInputBorder(),
+  ),
+),
+
+const SizedBox(height: 25),
+const Text('Phone Number'),
+
+const SizedBox(height: 10),
+
+TextFormField(
+  controller: phoneController,
+  keyboardType: TextInputType.phone,
+  decoration: const InputDecoration(
+    hintText: 'Enter your phone number',
+    prefixIcon: Icon(Icons.phone_outlined),
+    filled: true,
+    fillColor: Colors.white,
+    border: OutlineInputBorder(),
+  ),
+),
+
+const SizedBox(height: 25),
+
+SizedBox(
+  width: double.infinity,
+  child: ElevatedButton(
+    onPressed: () {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (context) => const HomeScreen(),
+        ),
+      );
+    },
+    child: const Text('Sign Up'),
+  ),
+),
 
             ],
           ),
