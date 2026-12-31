@@ -17,11 +17,21 @@ final TextEditingController emailController =
 
 final TextEditingController phoneController =
     TextEditingController();
- @override
+    final TextEditingController passwordController =
+    TextEditingController();
+
+final TextEditingController confirmPasswordController =
+    TextEditingController();
+
+bool isPasswordVisible = false;
+bool isConfirmPasswordVisible = false;
+@override
 void dispose() {
   nameController.dispose();
   emailController.dispose();
   phoneController.dispose();
+  passwordController.dispose();
+  confirmPasswordController.dispose();
   super.dispose();
 }
 
@@ -113,6 +123,66 @@ TextFormField(
 ),
 
 const SizedBox(height: 25),
+const Text('Password'),
+
+const SizedBox(height: 10),
+
+TextFormField(
+  controller: passwordController,
+  obscureText: !isPasswordVisible,
+  decoration: InputDecoration(
+    hintText: 'Enter your password',
+    prefixIcon: const Icon(Icons.lock_outline),
+    suffixIcon: IconButton(
+      icon: Icon(
+        isPasswordVisible
+            ? Icons.visibility
+            : Icons.visibility_off,
+      ),
+      onPressed: () {
+        setState(() {
+          isPasswordVisible = !isPasswordVisible;
+        });
+      },
+    ),
+    filled: true,
+    fillColor: Colors.white,
+    border: const OutlineInputBorder(),
+  ),
+),
+
+const SizedBox(height: 25),
+
+const Text('Confirm Password'),
+
+const SizedBox(height: 10),
+
+TextFormField(
+  controller: confirmPasswordController,
+  obscureText: !isConfirmPasswordVisible,
+  decoration: InputDecoration(
+    hintText: 'Confirm your password',
+    prefixIcon: const Icon(Icons.lock_outline),
+    suffixIcon: IconButton(
+      icon: Icon(
+        isConfirmPasswordVisible
+            ? Icons.visibility
+            : Icons.visibility_off,
+      ),
+      onPressed: () {
+        setState(() {
+          isConfirmPasswordVisible =
+              !isConfirmPasswordVisible;
+        });
+      },
+    ),
+    filled: true,
+    fillColor: Colors.white,
+    border: const OutlineInputBorder(),
+  ),
+),
+
+const SizedBox(height: 25),
 
 SizedBox(
   width: double.infinity,
@@ -128,11 +198,3 @@ SizedBox(
     child: const Text('Sign Up'),
   ),
 ),
-
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
